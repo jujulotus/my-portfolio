@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUpRight, Flower2, Mail } from "lucide-react";
+import { SectionLink } from "@/components/section-link";
+import { ArrowDown, ArrowUpRight, Building2, Flower2, Mail } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ const portfolio = {
 const experience = [
   {
     role: "Data Analyst",
+    company: "Claro Brasil (via NeoSyx)",
     location: "São Paulo, Brazil · Hybrid",
     start: "2025-11",
     startLabel: "Nov 2025",
@@ -22,6 +24,7 @@ const experience = [
   },
   {
     role: "Mid-level Software Developer",
+    company: "NeoSyx",
     location: "Rio de Janeiro, Brazil · Remote",
     start: "2023-10",
     startLabel: "Oct 2023",
@@ -31,6 +34,7 @@ const experience = [
   },
   {
     role: "Junior Software Developer",
+    company: "NeoSyx",
     location: "Rio de Janeiro, Brazil · Remote",
     start: "2021-10",
     startLabel: "Oct 2021",
@@ -56,17 +60,17 @@ const education = [
 export default function Home() {
   return (
     <div id="top" className="mx-auto w-full max-w-3xl px-6 sm:px-10">
-      <a href="#main" className="sr-only fixed left-4 top-4 z-50 rounded-md bg-background p-3 focus:not-sr-only">Skip to content</a>
+      <SectionLink href="#main" className="sr-only fixed left-4 top-4 z-50 rounded-md bg-background p-3 focus:not-sr-only">Skip to content</SectionLink>
       <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-border py-7">
-        <a href="#top" aria-label="Marina Lotus home" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
+        <SectionLink href="#top" aria-label="Marina Lotus home" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
           <Flower2 className="size-5 text-primary" strokeWidth={1.5} aria-hidden="true" />
           <span>marina lotus<span className="text-primary">.</span></span>
-        </a>
+        </SectionLink>
         <div className="flex items-center gap-2 sm:gap-4">
         <nav aria-label="Main navigation" className="flex gap-3 text-xs text-muted-foreground sm:gap-7 sm:text-sm">
-          <a className="nav-link" href="#work">Work</a>
-          <a className="nav-link" href="#education">Education</a>
-          <a className="nav-link" href="#contact">Contact</a>
+          <SectionLink className="nav-link" href="#work">Work</SectionLink>
+          <SectionLink className="nav-link" href="#education">Education</SectionLink>
+          <SectionLink className="nav-link" href="#contact">Contact</SectionLink>
         </nav>
         <ThemeToggle />
         </div>
@@ -74,25 +78,20 @@ export default function Home() {
 
       <main id="main">
         <section aria-labelledby="intro-title" className="pb-20 pt-20 sm:pb-24 sm:pt-24">
-          {/* <div className="mb-7 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-            <span className="size-1.5 rounded-full bg-primary" /> Developer mind. Data curiosity.
-          </div> */}
           <h1 id="intro-title" className="text-5xl font-medium leading-[1.12] tracking-[-0.055em] sm:text-6xl">Hi, I’m Marina Lotus<span className="text-primary">.</span></h1>
-          <p className="mt-6 text-xl leading-relaxed tracking-tight sm:text-2xl">Full stack developer.<br /><span className="text-muted-foreground">Currently exploring the world of data.</span></p>
-          <p className="mt-5 max-w-lg text-sm leading-7 text-muted-foreground">{portfolio.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild className="h-10 rounded-md px-5"><a href="#work">Explore my work <ArrowDown className="ml-1 size-4" /></a></Button>
-            <Button asChild variant="outline" className="h-10 rounded-md bg-transparent px-5"><a href="#contact">Let’s talk <ArrowUpRight className="ml-1 size-4" /></a></Button>
-          </div>
-          <p className="mt-7 text-xs leading-6 text-muted-foreground">
-            Fluent in English and Portuguese, with basic proficiency in French.
+          <p className="mt-6 text-xl leading-relaxed tracking-tight sm:text-2xl">Full stack developer / Data Analyst.<br />
           </p>
+          <p className="max-w-lg text-sm leading-7 text-muted-foreground">Based in São Paulo, Brazil.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild className="h-10 rounded-md px-5"><SectionLink href="#work">Explore my work <ArrowDown className="ml-1 size-4" /></SectionLink></Button>
+            <Button asChild variant="outline" className="h-10 rounded-md bg-transparent px-5"><SectionLink href="#contact">Let’s talk <ArrowUpRight className="ml-1 size-4" /></SectionLink></Button>
+          </div>
         </section>
 
         <section id="work" aria-labelledby="work-title" className="section-block">
           <div className="mb-8">
             <p className="eyebrow">01 / Selected work</p>
-            <h2 id="work-title" className="section-title">My career so far.</h2>
+            <h2 id="work-title" className="section-title">My career.</h2>
           </div>
           <ol aria-label="Career history">
             {experience.map((job) => (
@@ -112,6 +111,10 @@ export default function Home() {
                     {job.end ? <time dateTime={job.end}>{job.endLabel}</time> : job.endLabel}
                   </p>
                 </div>
+                <p className="mt-1 flex items-center gap-2 text-sm leading-6">
+                  <Building2 className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  {job.company}
+                </p>
                 <p className="mt-1 text-sm leading-6 text-muted-foreground">{job.location}</p>
                 {job.skills.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-2" aria-label={`${job.role} skills`}>
@@ -155,13 +158,16 @@ export default function Home() {
         </section>
 
         <section id="contact" aria-labelledby="contact-title" className="section-block pb-16">
-          <p className="eyebrow">03 / Say hello</p>
+          <p className="eyebrow">03 / Contact</p>
           <h2 id="contact-title" className="section-title">Good things start with a conversation.</h2>
-          <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent commodo cursus magna, vel scelerisque nisl consectetur.</p>
+
+          <p className="mt-4 text-xs leading-6 text-muted-foreground">
+            Fluent in English and Portuguese, with basic proficiency in French.
+          </p>
           <Button asChild variant="link" className="mt-5 h-auto p-0 text-sm"><a href={`mailto:${portfolio.email}`}><Mail className="size-4" />{portfolio.email}<ArrowUpRight className="size-4" /></a></Button>
         </section>
       </main>
-      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border py-6 text-[11px] text-muted-foreground"><p>© 2026 Marina Lotus</p><a href="#top" className="nav-link flex items-center gap-1">Back to top <ArrowUpRight className="size-3" /></a></footer>
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border py-6 text-[11px] text-muted-foreground"><p>© 2026 Marina Lotus</p><SectionLink href="#top" className="nav-link flex items-center gap-1">Back to top <ArrowUpRight className="size-3" /></SectionLink></footer>
     </div>
   );
 }

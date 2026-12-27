@@ -3,6 +3,10 @@
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+
+// For a reason not known, the theme toggle button does not work
+// in development on iOS safari (tested on iPhone 11, iOS 26.26.2). 
+// It works fine in production and on other browsers.
 export function ThemeToggle() {
   function toggleTheme() {
     const isDark = document.documentElement.classList.toggle("dark");
@@ -18,7 +22,7 @@ export function ThemeToggle() {
       type="button"
       variant="ghost"
       size="icon"
-      className="size-9 shrink-0 rounded-full text-muted-foreground"
+      className="size-9 shrink-0 rounded-full text-muted-foreground cursor-pointer"
       onClick={toggleTheme}
     >
       <Moon className="size-4 dark:hidden" aria-hidden="true" />
